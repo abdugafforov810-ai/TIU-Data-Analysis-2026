@@ -1,0 +1,9 @@
+// Yangi jadval
+Kalendar = ADDCOLUMNS(CALENDAR(DATE(2024,1,1), DATE(2025,12,31)), "Yil", YEAR([Date]), "Oy", MONTH([Date]))
+
+// Har birini alohida New measure sifatida kiriting
+Jami = SUM(Savdo[Tushum])
+Ortacha = AVERAGE(Savdo[Tushum])
+Avvalgi = CALCULATE([Jami], SAMEPERIODLASTYEAR(Kalendar[Date]))
+Yillik osish = DIVIDE([Jami] - [Avvalgi], [Avvalgi])
+Ulush = DIVIDE([Jami], CALCULATE([Jami], REMOVEFILTERS(Mahsulot)))
